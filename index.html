@@ -1,0 +1,3192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaguar Expedition - Pantanal Tour | Observação de Onças-Pintadas</title>
+    <meta name="description"
+        content="Jaguar Expedition - Experiências exclusivas de observação de onças-pintadas e vida selvagem no Pantanal brasileiro. Tours premium de ecoturismo.">
+    <meta name="keywords"
+        content="Pantanal, onça-pintada, jaguar, safari, ecoturismo, tour, Brasil, wildlife, natureza, Mato Grosso">
+    <meta property="og:title" content="Jaguar Expedition - Pantanal Tour">
+    <meta property="og:description"
+        content="Explore o verdadeiro coração selvagem do Pantanal. Experiências únicas de observação de onças-pintadas.">
+    <meta property="og:image" content="assets/694699303_18127786504521152_8262139839874419278_n.jpg">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/jpeg" href="assets/694699303_18127786504521152_8262139839874419278_n.jpg">
+    <style>
+        /* ============================================
+           CSS RESET & CUSTOM PROPERTIES
+           ============================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1a3c2a;
+            --color-primary-light: #2d5e3f;
+            --color-primary-dark: #0f2419;
+            --color-gold: #c9a84c;
+            --color-gold-light: #e0c16e;
+            --color-gold-dark: #a88a34;
+            --color-earth: #8b6f47;
+            --color-earth-light: #b39268;
+            --color-earth-dark: #6b5535;
+            --color-sand: #f5e6c8;
+            --color-sand-light: #faf3e3;
+            --color-cream: #fdf8ef;
+            --color-dark: #0d1b12;
+            --color-dark-soft: #1a2e22;
+            --color-text: #2c3e30;
+            --color-text-light: #6b7c6f;
+            --color-white: #ffffff;
+            --color-overlay: rgba(13, 27, 18, 0.7);
+            --color-glass: rgba(26, 60, 42, 0.15);
+            --color-glass-border: rgba(201, 168, 76, 0.2);
+
+            --font-display: 'Times New Roman', Times, serif;
+            --font-body: 'Times New Roman', Times, serif;
+            --font-heading: 'Times New Roman', Times, serif;
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.16);
+            --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.2);
+            --shadow-gold: 0 4px 20px rgba(201, 168, 76, 0.3);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+            --container-max: 1280px;
+            --header-height: 80px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background: var(--color-cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================
+           SCROLL ANIMATIONS
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-left.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-right.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-scale.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger delays */
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* ============================================
+           SECTION TITLES
+           ============================================ */
+        .section-label {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            max-width: 640px;
+            line-height: 1.7;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+            border-radius: 2px;
+            margin: 16px auto 0;
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 16px 0;
+        }
+
+        .header.scrolled {
+            background: rgba(13, 27, 18, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 8px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .logo img {
+            height: 52px;
+            width: auto;
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-white);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-gold);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            border-radius: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 6px 4px;
+            cursor: pointer;
+        }
+
+        .lang-btn {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .lang-btn.active {
+            background: var(--color-gold);
+            color: var(--color-primary-dark);
+        }
+
+        .btn-contact-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+            color: var(--color-primary-dark);
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-contact-header:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 8px;
+        }
+
+        .menu-toggle span {
+            width: 26px;
+            height: 2px;
+            background: var(--color-white);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(13, 27, 18, 0.4) 0%,
+                    rgba(13, 27, 18, 0.6) 40%,
+                    rgba(13, 27, 18, 0.85) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 24px;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(201, 168, 76, 0.15);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            border-radius: 30px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge span {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--color-gold-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            color: var(--color-white);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-title .highlight {
+            color: var(--color-gold);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 640px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+            color: var(--color-primary-dark);
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: transparent;
+            color: var(--color-white);
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: bounce 2s infinite;
+        }
+
+        .hero-scroll span {
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--color-gold), transparent);
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ============================================
+           STATS BAR
+           ============================================ */
+        .stats-bar {
+            background: var(--color-primary-dark);
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 16px;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-gold);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           ANIMALS CAROUSEL
+           ============================================ */
+        .animals-section {
+            padding: 100px 0;
+            background: var(--color-cream);
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            margin: 0 -24px;
+            padding: 0 24px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 24px;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: grab;
+        }
+
+        .carousel-track:active {
+            cursor: grabbing;
+        }
+
+        .animal-card {
+            min-width: 320px;
+            max-width: 320px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--color-white);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .animal-card-img {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+        }
+
+        .animal-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animal-card:hover .animal-card-img img {
+            transform: scale(1.08);
+        }
+
+        .animal-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 60px 24px 24px;
+            background: linear-gradient(to top, rgba(13, 27, 18, 0.95), transparent);
+        }
+
+        .animal-card-name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 4px;
+        }
+
+        .animal-card-latin {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--color-gold);
+            font-style: italic;
+        }
+
+        .animal-card-body {
+            padding: 20px 24px 24px;
+        }
+
+        .animal-card-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .carousel-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 2px solid var(--color-primary);
+            background: transparent;
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-earth-light);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .carousel-dot.active {
+            width: 28px;
+            border-radius: 4px;
+            background: var(--color-gold);
+        }
+
+        /* ============================================
+           ABOUT TOUR SECTION
+           ============================================ */
+        .about-section {
+            padding: 100px 0;
+            background: var(--color-white);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-main {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-img-main img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .about-img-secondary {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 220px;
+            height: 280px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 6px solid var(--color-white);
+            box-shadow: var(--shadow-lg);
+            z-index: 2;
+        }
+
+        .about-img-secondary img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-badge-floating {
+            position: absolute;
+            top: 20px;
+            right: -20px;
+            background: var(--color-gold);
+            color: var(--color-primary-dark);
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-gold);
+            z-index: 3;
+        }
+
+        .about-badge-floating .badge-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .about-badge-floating .badge-text {
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .about-content .section-label {
+            text-align: left;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--color-text-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: var(--color-sand-light);
+            transition: var(--transition-smooth);
+        }
+
+        .about-feature:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .about-feature-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            border-radius: var(--radius-sm);
+            color: var(--color-gold);
+        }
+
+        .about-feature-text h4 {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .about-feature-text p {
+            font-size: 0.82rem;
+            color: var(--color-text-light);
+        }
+
+        /* ============================================
+           TOURS SECTION
+           ============================================ */
+        .tours-section {
+            padding: 100px 0;
+            background: var(--color-primary-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tours-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+        }
+
+        .tours-section .section-label {
+            color: var(--color-gold);
+        }
+
+        .tours-section .section-title {
+            color: var(--color-white);
+        }
+
+        .tours-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .tour-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tour-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+            transform: scaleX(0);
+            transition: var(--transition-smooth);
+        }
+
+        .tour-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tour-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(201, 168, 76, 0.2);
+            transform: translateY(-6px);
+        }
+
+        .tour-card.featured {
+            background: rgba(201, 168, 76, 0.08);
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+
+        .tour-card.featured::before {
+            transform: scaleX(1);
+        }
+
+        .tour-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            background: var(--color-gold);
+            color: var(--color-primary-dark);
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .tour-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .tour-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 12px;
+        }
+
+        .tour-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .tour-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tour-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .tour-detail-icon {
+            color: var(--color-gold);
+            font-size: 0.9rem;
+        }
+
+        .tour-price {
+            margin-top: 24px;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .tour-price-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .tour-price-value {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+
+        /* ============================================
+           GALLERY SECTION
+           ============================================ */
+        .gallery-section {
+            padding: 100px 0;
+            background: var(--color-cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 280px;
+            gap: 16px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 27, 18, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            background: rgba(13, 27, 18, 0.4);
+        }
+
+        .gallery-zoom-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.3rem;
+            opacity: 0;
+            transform: scale(0.6);
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-zoom-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-item.span-2 {
+            grid-column: span 2;
+        }
+
+        .gallery-item.span-row-2 {
+            grid-row: span 2;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            transform: scale(0.9);
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-prev {
+            left: 24px;
+        }
+
+        .lightbox-next {
+            right: 24px;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ============================================
+           TESTIMONIALS
+           ============================================ */
+        .testimonials-section {
+            padding: 100px 0;
+            background: var(--color-white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .testimonial-card {
+            background: var(--color-sand-light);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 16px;
+            color: var(--color-gold);
+            font-size: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--color-gold);
+            line-height: 0;
+            vertical-align: -0.6em;
+            margin-right: 4px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-gold);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-info h4 {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-primary-dark);
+        }
+
+        .testimonial-info p {
+            font-size: 0.82rem;
+            color: var(--color-text-light);
+        }
+
+        .testimonial-flag {
+            font-size: 1.2rem;
+            margin-left: auto;
+        }
+
+        /* ============================================
+           MAP SECTION
+           ============================================ */
+        .map-section {
+            padding: 100px 0;
+            background: var(--color-sand-light);
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .map-info {
+            padding-right: 20px;
+        }
+
+        .map-info .section-label,
+        .map-info .section-title {
+            text-align: left;
+        }
+
+        .map-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .map-detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px;
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .map-detail-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--color-primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-gold);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .map-detail-text h4 {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .map-detail-text p {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        .map-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 480px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--color-dark);
+            padding: 80px 0 0;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 48px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand img {
+            height: 60px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-primary-dark);
+        }
+
+        .footer h4 {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-white);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links a {
+            display: block;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.45);
+            padding: 6px 0;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold);
+            padding-left: 6px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-contact-icon {
+            color: var(--color-gold);
+            font-size: 1rem;
+            margin-top: 3px;
+        }
+
+        .footer-contact-text {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        .footer-contact-text a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition-fast);
+        }
+
+        .footer-contact-text a:hover {
+            color: var(--color-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ============================================
+           WHATSAPP FLOATING BUTTON
+           ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .whatsapp-float a {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .whatsapp-float a:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-float a::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(37, 211, 102, 0.4);
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+           BACK TO TOP
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 34px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: var(--color-gold);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--color-gold);
+            color: var(--color-primary-dark);
+        }
+
+        /* ============================================
+           MOBILE RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .btn-contact-header {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(13, 27, 18, 0.97);
+                backdrop-filter: blur(20px);
+                justify-content: center;
+                align-items: center;
+                gap: 28px;
+                z-index: 1000;
+            }
+
+            .nav-links.mobile-open a {
+                font-size: 1.3rem;
+                color: var(--color-white);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .about-img-secondary {
+                display: none;
+            }
+
+            .tours-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-auto-rows: 220px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .map-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .animal-card {
+                min-width: 280px;
+                max-width: 280px;
+            }
+
+            .tours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 200px;
+            }
+
+            .gallery-item.span-2 {
+                grid-column: span 1;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .animal-card {
+                min-width: 260px;
+                max-width: 260px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 160px;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .whatsapp-float a {
+                width: 52px;
+                height: 52px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ============================================
+           LOADING ANIMATION
+           ============================================ */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--color-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-content img {
+            height: 80px;
+            border-radius: 4px;
+            margin: 0 auto 24px;
+            animation: loader-pulse 1.5s infinite;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            background: var(--color-gold);
+            border-radius: 2px;
+            animation: loader-fill 1.5s ease forwards;
+        }
+
+        @keyframes loader-pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes loader-fill {
+            0% {
+                width: 0;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== PAGE LOADER ==================== -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <img src="assets/694699303_18127786504521152_8262139839874419278_n.jpg" alt="Jaguar Expedition Logo">
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header" role="banner">
+        <div class="header-inner">
+            <a href="#home" class="logo" aria-label="Jaguar Expedition - Pantanal Tour">
+                <img src="assets/694699303_18127786504521152_8262139839874419278_n.jpg" alt="Logo Jaguar Expedition"
+                    loading="eager">
+                <div class="logo-text">
+                    Jaguar Expedition
+                    <span>Pantanal Tour</span>
+                </div>
+            </a>
+
+            <nav class="nav" role="navigation" aria-label="Menu principal">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#tours" data-i18n="nav_tours">Tours</a></li>
+                    <li><a href="#animais" data-i18n="nav_animals">Animais</a></li>
+                    <li><a href="#sobre" data-i18n="nav_about">Sobre</a></li>
+                    <li><a href="#galeria" data-i18n="nav_gallery">Galeria</a></li>
+                    <li><a href="#contato" data-i18n="nav_contact">Contato</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="lang-toggle" aria-label="Seletor de idioma">
+                        <button class="lang-btn active" id="langPT" onclick="setLanguage('pt')"
+                            aria-label="Português">PT</button>
+                        <button class="lang-btn" id="langEN" onclick="setLanguage('en')"
+                            aria-label="English">EN</button>
+                    </div>
+                    <a href="https://wa.me/5567999261808" class="btn-contact-header" target="_blank" rel="noopener"
+                        data-i18n="nav_cta">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        <span data-i18n="nav_cta_text">Falar no WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="menu-toggle" id="menuToggle" aria-label="Abrir menu" role="button" tabindex="0">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home" aria-label="Seção principal">
+        <div class="hero-bg">
+            <video autoplay muted loop playsinline poster="assets/manuelgrafphotography-1778621284915-0.jpeg">
+                <source src="assets/-1778186262706-0.mp4" type="video/mp4">
+                <img src="assets/manuelgrafphotography-1778621284915-0.jpeg" alt="Pantanal Selvagem">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge reveal">
+                <span>🐆</span>
+                <span data-i18n="hero_badge">Ecoturismo Premium no Pantanal</span>
+            </div>
+
+            <h1 class="hero-title reveal delay-1" data-i18n="hero_title">
+                Explore o Verdadeiro Coração <span class="highlight">Selvagem</span> do Pantanal
+            </h1>
+
+            <p class="hero-subtitle reveal delay-2" data-i18n="hero_subtitle">
+                Experiências únicas de observação de onças-pintadas e vida selvagem com guias especializados no maior
+                ecossistema alagável do planeta.
+            </p>
+
+            <div class="hero-buttons reveal delay-3">
+                <a href="https://wa.me/5567999261808" class="btn-secondary" target="_blank" rel="noopener"
+                    data-i18n="hero_btn_whatsapp">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    Falar no WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span data-i18n="hero_scroll">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ==================== STATS BAR ==================== -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-label" data-i18n="stat_experience">Anos de Experiência</div>
+                </div>
+                <div class="stat-item reveal delay-1">
+                    <div class="stat-number" data-count="5000">0</div>
+                    <div class="stat-label" data-i18n="stat_tourists">Turistas Atendidos</div>
+                </div>
+                <div class="stat-item reveal delay-2">
+                    <div class="stat-number" data-count="98">0</div>
+                    <div class="stat-label" data-i18n="stat_sighting">% de Avistamento</div>
+                </div>
+                <div class="stat-item reveal delay-3">
+                    <div class="stat-number" data-count="120">0</div>
+                    <div class="stat-label" data-i18n="stat_species">Espécies Catalogadas</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ANIMALS CAROUSEL ==================== -->
+    <section class="animals-section" id="animais" aria-label="Animais do Pantanal">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label" data-i18n="animals_label">Vida Selvagem</span>
+                <h2 class="section-title" data-i18n="animals_title">Conheça os Animais do Pantanal</h2>
+                <p class="section-subtitle" data-i18n="animals_subtitle">Uma biodiversidade incomparável aguarda você.
+                    Observe de perto os mais incríveis animais do maior ecossistema alagável do mundo.</p>
+                <div class="gold-line"></div>
+            </div>
+
+            <div class="carousel-container reveal">
+                <div class="carousel-track" id="animalCarousel">
+                    <!-- Onça-pintada -->
+                    <div class="animal-card">
+                        <div class="animal-card-img">
+                            <img src="assets/manuelgrafphotography-1778621284915-0.jpeg" alt="Onça-Pintada"
+                                loading="lazy">
+                            <div class="animal-card-overlay">
+                                <h3 class="animal-card-name" data-i18n="animal_jaguar">Onça-Pintada</h3>
+                                <span class="animal-card-latin">Panthera onca</span>
+                            </div>
+                        </div>
+                        <div class="animal-card-body">
+                            <p class="animal-card-desc" data-i18n="animal_jaguar_desc">O maior felino das Américas e o
+                                ícone do Pantanal. Majestosa e poderosa, a onça-pintada é a protagonista dos nossos
+                                tours.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ariranha -->
+                    <div class="animal-card">
+                        <div class="animal-card-img">
+                            <img src="assets/genival_ag-1778621645735-0.jpeg" alt="Ariranha" loading="lazy">
+                            <div class="animal-card-overlay">
+                                <h3 class="animal-card-name" data-i18n="animal_otter">Ariranha</h3>
+                                <span class="animal-card-latin">Pteronura brasiliensis</span>
+                            </div>
+                        </div>
+                        <div class="animal-card-body">
+                            <p class="animal-card-desc" data-i18n="animal_otter_desc">A maior lontra do mundo, conhecida
+                                como "lobo do rio". Social e brincalhona, vive em família nos rios do Pantanal.</p>
+                        </div>
+                    </div>
+
+                    <!-- Jacaré -->
+                    <div class="animal-card">
+                        <div class="animal-card-img">
+                            <img src="assets/manuelgrafphotography-1778621483785-0.jpeg" alt="Jacaré" loading="lazy">
+                            <div class="animal-card-overlay">
+                                <h3 class="animal-card-name" data-i18n="animal_caiman">Jacaré</h3>
+                                <span class="animal-card-latin">Caiman yacare</span>
+                            </div>
+                        </div>
+                        <div class="animal-card-body">
+                            <p class="animal-card-desc" data-i18n="animal_caiman_desc">O jacaré-do-pantanal é abundante
+                                nos rios e baías. Um predador impressionante que mantém o equilíbrio ecológico.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gavião / Ave de rapina -->
+                    <div class="animal-card">
+                        <div class="animal-card-img">
+                            <img src="assets/anasse_elhasnaoui-1778620909862-0.jpeg" alt="Gavião Caramujeiro"
+                                loading="lazy">
+                            <div class="animal-card-overlay">
+                                <h3 class="animal-card-name" data-i18n="animal_hawk">Gavião</h3>
+                                <span class="animal-card-latin">Rostrhamus sociabilis</span>
+                            </div>
+                        </div>
+                        <div class="animal-card-body">
+                            <p class="animal-card-desc" data-i18n="animal_hawk_desc">Aves de rapina majestosas dominam
+                                os céus do Pantanal. São mais de 650 espécies de aves catalogadas na região.</p>
+                        </div>
+                    </div>
+
+                    <!-- Iguana -->
+                    <div class="animal-card">
+                        <div class="animal-card-img">
+                            <img src="assets/manuelgrafphotography-1778621214009-0.jpeg" alt="Iguana Verde"
+                                loading="lazy">
+                            <div class="animal-card-overlay">
+                                <h3 class="animal-card-name" data-i18n="animal_iguana">Iguana Verde</h3>
+                                <span class="animal-card-latin">Iguana iguana</span>
+                            </div>
+                        </div>
+                        <div class="animal-card-body">
+                            <p class="animal-card-desc" data-i18n="animal_iguana_desc">Réptil colorido e majestoso, a
+                                iguana-verde é facilmente avistada nas árvores às margens dos rios pantaneiros.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tuiuiú / Garça -->
+                    <div class="animal-card">
+                        <div class="animal-card-img">
+                            <img src="assets/santarosapantanalhotel-1778621433385-0.jpeg" alt="Tuiuiú" loading="lazy">
+                            <div class="animal-card-overlay">
+                                <h3 class="animal-card-name" data-i18n="animal_jabiru">Tuiuiú</h3>
+                                <span class="animal-card-latin">Jabiru mycteria</span>
+                            </div>
+                        </div>
+                        <div class="animal-card-body">
+                            <p class="animal-card-desc" data-i18n="animal_jabiru_desc">Ave símbolo do Pantanal, o Tuiuiú
+                                é a maior cegonha das Américas, com envergadura de até 2,80 metros.</p>
+                        </div>
+                    </div>
+
+                    <!-- Coruja -->
+                    <div class="animal-card">
+                        <div class="animal-card-img">
+                            <img src="assets/marcosspantanal-1778621530669-0.jpeg" alt="Corujinha" loading="lazy">
+                            <div class="animal-card-overlay">
+                                <h3 class="animal-card-name" data-i18n="animal_owl">Caburé</h3>
+                                <span class="animal-card-latin">Glaucidium brasilianum</span>
+                            </div>
+                        </div>
+                        <div class="animal-card-body">
+                            <p class="animal-card-desc" data-i18n="animal_owl_desc">Pequena e feroz, a caburé é uma das
+                                menores corujas do Brasil. Caçadora ágil que surpreende pelo tamanho e coragem.</p>
+                        </div>
+                    </div>
+
+                    <!-- Onça na árvore -->
+                    <div class="animal-card">
+                        <div class="animal-card-img">
+                            <img src="assets/manuelgrafphotography-1778621590471-0.jpeg" alt="Onça-Pintada na árvore"
+                                loading="lazy">
+                            <div class="animal-card-overlay">
+                                <h3 class="animal-card-name" data-i18n="animal_jaguar_tree">Onça na Árvore</h3>
+                                <span class="animal-card-latin">Panthera onca</span>
+                            </div>
+                        </div>
+                        <div class="animal-card-body">
+                            <p class="animal-card-desc" data-i18n="animal_jaguar_tree_desc">A onça-pintada é uma
+                                excelente escaladora. Avistá-la descansando nas copas das árvores é um momento
+                                inesquecível.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-nav">
+                <button class="carousel-btn" id="prevAnimal" aria-label="Anterior">❮</button>
+                <div class="carousel-dots" id="animalDots"></div>
+                <button class="carousel-btn" id="nextAnimal" aria-label="Próximo">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="about-section" id="sobre" aria-label="Sobre o Tour">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images reveal-left">
+                    <div class="about-img-main">
+                        <img src="assets/tomasthibaud-1778187778843-7.jpeg" alt="Onça-pintada no Pantanal"
+                            loading="lazy">
+                    </div>
+                    <div class="about-img-secondary">
+                        <img src="assets/pantanalcruise-1778621680997-0.jpeg" alt="Barco de expedição" loading="lazy">
+                    </div>
+                    <div class="about-badge-floating">
+                        <div class="badge-number">98%</div>
+                        <div class="badge-text" data-i18n="about_badge">Avistamento</div>
+                    </div>
+                </div>
+
+                <div class="about-content reveal-right">
+                    <span class="section-label" data-i18n="about_label">Sobre Nós</span>
+                    <h2 class="section-title" data-i18n="about_title">A Experiência Definitiva no Pantanal</h2>
+                    <p class="about-text" data-i18n="about_text">
+                        A Jaguar Expedition oferece a mais completa experiência de observação de vida selvagem no
+                        Pantanal. Com guias especializados e mais de 15 anos de experiência, garantimos um tour seguro,
+                        educativo e absolutamente inesquecível. Navegamos pelos rios Cuiabá e São Lourenço, onde a
+                        concentração de onças-pintadas é a maior do mundo.
+                    </p>
+
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🧭</div>
+                            <div class="about-feature-text">
+                                <h4 data-i18n="about_f1_title">Guias Especializados</h4>
+                                <p data-i18n="about_f1_desc">Biólogos e guias nativos experientes</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🚤</div>
+                            <div class="about-feature-text">
+                                <h4 data-i18n="about_f2_title">Passeio de Barco</h4>
+                                <p data-i18n="about_f2_desc">Embarcações confortáveis e seguras</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">📸</div>
+                            <div class="about-feature-text">
+                                <h4 data-i18n="about_f3_title">Fotografia Wildlife</h4>
+                                <p data-i18n="about_f3_desc">Momentos perfeitos para suas fotos</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🍽️</div>
+                            <div class="about-feature-text">
+                                <h4 data-i18n="about_f4_title">Gastronomia Regional</h4>
+                                <p data-i18n="about_f4_desc">Sabores autênticos do Pantanal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TOURS SECTION ==================== -->
+    <section class="tours-section" id="tours" aria-label="Nossos Tours">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label" data-i18n="tours_label">Nossos Tours</span>
+                <h2 class="section-title" data-i18n="tours_title">Escolha Sua Aventura</h2>
+                <p class="section-subtitle" data-i18n="tours_subtitle">Desde expedições ao nascer do sol até safáris
+                    completos. Cada tour é uma experiência única desenhada para aproximar você da natureza.</p>
+                <div class="gold-line"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== GALLERY SECTION ==================== -->
+    <section class="gallery-section" id="galeria" aria-label="Galeria de Fotos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label" data-i18n="gallery_label">Galeria</span>
+                <h2 class="section-title" data-i18n="gallery_title">Momentos Inesquecíveis</h2>
+                <p class="section-subtitle" data-i18n="gallery_subtitle">Cada imagem conta uma história. Veja o que
+                    nossos tours proporcionam aos visitantes do Pantanal.</p>
+                <div class="gold-line"></div>
+            </div>
+
+            <div class="gallery-grid reveal">
+                <div class="gallery-item span-2" onclick="openLightbox(0)">
+                    <img src="assets/tomasthibaud-1778621549123-0.jpeg" alt="Onça-pintada bocejando" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    <img src="assets/tomasthibaud-1778187778771-6.jpeg" alt="Onça-pintada no rio" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    <img src="assets/pantanalcruise-1778621680999-2.jpeg" alt="Barco no rio" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    <img src="assets/alexandre_rago-1778621372126-2.jpeg" alt="Paisagem do Pantanal" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    <img src="assets/manuelgrafphotography-1778621567222-0.jpeg" alt="Onça correndo" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item span-2 span-row-2" onclick="openLightbox(5)">
+                    <img src="assets/tomasthibaud-1778187778843-8.jpeg" alt="Onça-pintada close" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(6)">
+                    <img src="assets/tomasthibaud-1778187986738-0.jpeg" alt="Ariranha" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(7)">
+                    <img src="assets/santarosapantanalhotel-1778620881042-0.jpeg" alt="Hotel aéreo" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(8)">
+                    <img src="assets/pousadabercopantaneiro-1778621696679-0.jpeg" alt="Transpantaneira" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(9)">
+                    <img src="assets/genival_ag-1778621645736-2.jpeg" alt="Vida selvagem" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="gallery-item span-2" onclick="openLightbox(10)">
+                    <img src="assets/tomasthibaud-1778621047043-2.jpeg" alt="Onças na margem" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-zoom-icon">🔍</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Fechar">✕</button>
+        <button class="lightbox-prev" onclick="prevLightbox(event)" aria-label="Anterior">❮</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Foto em tamanho completo">
+        <button class="lightbox-next" onclick="nextLightbox(event)" aria-label="Próximo">❯</button>
+    </div>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="testimonials-section" id="depoimentos" aria-label="Depoimentos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label" data-i18n="testimonials_label">Depoimentos</span>
+                <h2 class="section-title" data-i18n="testimonials_title">O Que Dizem Nossos Visitantes</h2>
+                <p class="section-subtitle" data-i18n="testimonials_subtitle">Experiências reais de turistas que viveram
+                    a aventura Jaguar Expedition.</p>
+                <div class="gold-line"></div>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal delay-1">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text" data-i18n="test1_text">Uma experiência que mudou minha vida! Vimos 5
+                        onças-pintadas em um único dia. O guia era extremamente conhecedor e apaixonado pela natureza.
+                        Recomendo fortemente!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SM</div>
+                        <div class="testimonial-info">
+                            <h4>Sarah Mitchell</h4>
+                            <p data-i18n="test1_origin">New York, EUA</p>
+                        </div>
+                        <span class="testimonial-flag">🇺🇸</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal delay-2">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text" data-i18n="test2_text">Incrível! O Pantanal é mágico e a Jaguar
+                        Expedition fez tudo perfeito. A hospedagem, as refeições, os passeios de barco... tudo de
+                        primeira qualidade. Voltaremos com certeza!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RC</div>
+                        <div class="testimonial-info">
+                            <h4>Roberto Carvalho</h4>
+                            <p data-i18n="test2_origin">São Paulo, Brasil</p>
+                        </div>
+                        <span class="testimonial-flag">🇧🇷</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal delay-3">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text" data-i18n="test3_text">As a wildlife photographer, this was the best
+                        expedition I've ever been on. The guides know exactly where to find the jaguars. The boat cruise
+                        was absolutely fantastic!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JW</div>
+                        <div class="testimonial-info">
+                            <h4>James Walker</h4>
+                            <p data-i18n="test3_origin">Toronto, Canadá</p>
+                        </div>
+                        <span class="testimonial-flag">🇨🇦</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal delay-4">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text" data-i18n="test4_text">O tour Full Day foi a melhor decisão da nossa
+                        viagem. Além das onças, vimos ariranhas, jacarés, e centenas de pássaros. Um lugar de beleza
+                        indescritível!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">ML</div>
+                        <div class="testimonial-info">
+                            <h4>Maria Luísa</h4>
+                            <p data-i18n="test4_origin">Lisboa, Portugal</p>
+                        </div>
+                        <span class="testimonial-flag">🇵🇹</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal delay-5">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text" data-i18n="test5_text">Profissionalismo, segurança e paixão pela
+                        natureza. A equipe da Jaguar Expedition é sensacional. Vimos uma onça nadando a poucos metros do
+                        barco. Surreal!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">KH</div>
+                        <div class="testimonial-info">
+                            <h4>Klaus Hoffmann</h4>
+                            <p data-i18n="test5_origin">Munique, Alemanha</p>
+                        </div>
+                        <span class="testimonial-flag">🇩🇪</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal delay-6">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text" data-i18n="test6_text">O Jaguar Safari Premium de 3 dias superou todas
+                        as expectativas. A pousada é maravilhosa, a comida deliciosa e cada saída de barco era uma nova
+                        aventura!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AT</div>
+                        <div class="testimonial-info">
+                            <h4>Ana Torres</h4>
+                            <p data-i18n="test6_origin">Cuiabá, Brasil</p>
+                        </div>
+                        <span class="testimonial-flag">🇧🇷</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAP SECTION ==================== -->
+    <section class="map-section" id="contato" aria-label="Localização e Contato">
+        <div class="container">
+            <div class="map-grid">
+                <div class="map-info reveal-left">
+                    <span class="section-label" data-i18n="map_label">Localização</span>
+                    <h2 class="section-title" data-i18n="map_title">Onde Estamos</h2>
+                    <p class="section-subtitle" style="text-align:left;" data-i18n="map_subtitle">Localizados no coração
+                        do Pantanal Norte, na Estrada Parque Transpantaneira, no Mato Grosso.</p>
+
+                    <div class="map-details">
+                        <div class="map-detail-item">
+                            <div class="map-detail-icon">📍</div>
+                            <div class="map-detail-text">
+                                <h4 data-i18n="map_address_title">Endereço</h4>
+                                <p data-i18n="map_address">Rodovia Transpantaneira km 145, Porto Jofre, Mato Grosso, Brazil</p>
+                            </div>
+                        </div>
+                        <div class="map-detail-item">
+                            <div class="map-detail-icon">📞</div>
+                            <div class="map-detail-text">
+                                <h4 data-i18n="map_phone_title">Telefone</h4>
+                                <p><a href="tel:+5567999261808">+55 (67) 9 9926-1808</a></p>
+                            </div>
+                        </div>
+                        <div class="map-detail-item">
+                            <div class="map-detail-icon">🕐</div>
+                            <div class="map-detail-text">
+                                <h4 data-i18n="map_hours_title">Horário de Funcionamento</h4>
+                                <p data-i18n="map_hours">Segunda a Domingo — 07:00 às 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container reveal-right">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Rodovia+Transpantaneira+km+145,+Porto+Jofre,+Mato+Grosso,+Brazil&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Localização Jaguar Expedition">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/694699303_18127786504521152_8262139839874419278_n.jpg"
+                        alt="Jaguar Expedition Logo">
+                    <p data-i18n="footer_desc">Experiências exclusivas de observação de onças-pintadas e vida selvagem
+                        no Pantanal brasileiro. Ecoturismo premium com os melhores guias da região.</p>
+                </div>
+
+                <div>
+                    <h4 data-i18n="footer_links_title">Links Rápidos</h4>
+                    <div class="footer-links">
+                        <a href="#home" data-i18n="nav_home">Home</a>
+                        <a href="#tours" data-i18n="nav_tours">Tours</a>
+                        <a href="#animais" data-i18n="nav_animals">Animais</a>
+                        <a href="#sobre" data-i18n="nav_about">Sobre</a>
+                        <a href="#galeria" data-i18n="nav_gallery">Galeria</a>
+                        <a href="#contato" data-i18n="nav_contact">Contato</a>
+                    </div>
+                </div>
+
+
+                <div>
+                    <h4 data-i18n="footer_contact_title">Contato</h4>
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon">📍</span>
+                        <div class="footer-contact-text" data-i18n="map_address">Rodovia Transpantaneira km 145, Porto Jofre, Mato Grosso, Brazil</div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon">📞</span>
+                        <div class="footer-contact-text"><a href="tel:+5567999261808">+55 (67) 9 9926-1808</a></div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon">🕐</span>
+                        <div class="footer-contact-text" data-i18n="footer_hours">Segunda a Domingo<br>07:00 às 18:00
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Jaguar Expedition - Pantanal Tour. <span data-i18n="footer_rights">Todos os direitos
+                        reservados.</span></p>
+                <p data-i18n="footer_dev">Desenvolvido por @rs.dados (Cientista de Dados)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== WHATSAPP FLOATING BUTTON ==================== -->
+    <div class="whatsapp-float" aria-label="Contato WhatsApp">
+        <a href="https://wa.me/5567999261808" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+        </a>
+    </div>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">▲</button>
+
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ============================================
+               TRANSLATIONS / i18n
+               ============================================ */
+            const translations = {
+                pt: {
+                    // Navigation
+                    nav_home: 'Home',
+                    nav_tours: 'Tours',
+                    nav_animals: 'Animais',
+                    nav_about: 'Sobre',
+                    nav_gallery: 'Galeria',
+                    nav_contact: 'Contato',
+                    nav_cta_text: 'Falar no WhatsApp',
+
+                    // Hero
+                    hero_badge: 'Ecoturismo Premium no Pantanal',
+                    hero_title: 'Explore o Verdadeiro Coração <span class="highlight">Selvagem</span> do Pantanal',
+                    hero_subtitle: 'Experiências únicas de observação de onças-pintadas e vida selvagem com guias especializados no maior ecossistema alagável do planeta.',
+                    hero_btn_tour: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Reservar Tour',
+                    hero_btn_whatsapp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Falar no WhatsApp',
+                    hero_scroll: 'Scroll',
+
+                    // Stats
+                    stat_experience: 'Anos de Experiência',
+                    stat_tourists: 'Turistas Atendidos',
+                    stat_sighting: '% de Avistamento',
+                    stat_species: 'Espécies Catalogadas',
+
+                    // Animals
+                    animals_label: 'Vida Selvagem',
+                    animals_title: 'Conheça os Animais do Pantanal',
+                    animals_subtitle: 'Uma biodiversidade incomparável aguarda você. Observe de perto os mais incríveis animais do maior ecossistema alagável do mundo.',
+                    animal_jaguar: 'Onça-Pintada',
+                    animal_jaguar_desc: 'O maior felino das Américas e o ícone do Pantanal. Majestosa e poderosa, a onça-pintada é a protagonista dos nossos tours.',
+                    animal_otter: 'Ariranha',
+                    animal_otter_desc: 'A maior lontra do mundo, conhecida como "lobo do rio". Social e brincalhona, vive em família nos rios do Pantanal.',
+                    animal_caiman: 'Jacaré',
+                    animal_caiman_desc: 'O jacaré-do-pantanal é abundante nos rios e baías. Um predador impressionante que mantém o equilíbrio ecológico.',
+                    animal_hawk: 'Gavião',
+                    animal_hawk_desc: 'Aves de rapina majestosas dominam os céus do Pantanal. São mais de 650 espécies de aves catalogadas na região.',
+                    animal_iguana: 'Iguana Verde',
+                    animal_iguana_desc: 'Réptil colorido e majestoso, a iguana-verde é facilmente avistada nas árvores às margens dos rios pantaneiros.',
+                    animal_jabiru: 'Tuiuiú',
+                    animal_jabiru_desc: 'Ave símbolo do Pantanal, o Tuiuiú é a maior cegonha das Américas, com envergadura de até 2,80 metros.',
+                    animal_owl: 'Caburé',
+                    animal_owl_desc: 'Pequena e feroz, a caburé é uma das menores corujas do Brasil. Caçadora ágil que surpreende pelo tamanho e coragem.',
+                    animal_jaguar_tree: 'Onça na Árvore',
+                    animal_jaguar_tree_desc: 'A onça-pintada é uma excelente escaladora. Avistá-la descansando nas copas das árvores é um momento inesquecível.',
+
+                    // About
+                    about_label: 'Sobre Nós',
+                    about_title: 'A Experiência Definitiva no Pantanal',
+                    about_text: 'A Jaguar Expedition oferece a mais completa experiência de observação de vida selvagem no Pantanal. Com guias especializados e mais de 15 anos de experiência, garantimos um tour seguro, educativo e absolutamente inesquecível. Navegamos pelos rios Cuiabá e São Lourenço, onde a concentração de onças-pintadas é a maior do mundo.',
+                    about_badge: 'Avistamento',
+                    about_f1_title: 'Guias Especializados',
+                    about_f1_desc: 'Biólogos e guias nativos experientes',
+                    about_f2_title: 'Passeio de Barco',
+                    about_f2_desc: 'Embarcações confortáveis e seguras',
+                    about_f3_title: 'Fotografia Wildlife',
+                    about_f3_desc: 'Momentos perfeitos para suas fotos',
+                    about_f4_title: 'Gastronomia Regional',
+                    about_f4_desc: 'Sabores autênticos do Pantanal',
+
+                    // Tours
+                    tours_label: 'Nossos Tours',
+                    tours_title: 'Escolha Sua Aventura',
+                    tours_subtitle: 'Desde expedições ao nascer do sol até safáris completos. Cada tour é uma experiência única desenhada para aproximar você da natureza.',
+                    tour1_title: 'Sunrise Tour',
+                    tour1_desc: 'Comece o dia navegando pelos rios do Pantanal ao nascer do sol. A luz dourada revela a fauna mais ativa do dia.',
+                    tour1_time: '05:00 - 10:00',
+                    tour1_duration: '5 horas de expedição',
+                    tour1_meals: 'Café da manhã incluso',
+                    tour1_price: 'R$ 450 /pessoa',
+                    tour2_title: 'Sunset Tour',
+                    tour2_desc: 'Navegue ao entardecer e testemunhe o espetáculo do pôr do sol pantaneiro. Momento perfeito para fotografia.',
+                    tour2_time: '14:00 - 18:00',
+                    tour2_duration: '4 horas de expedição',
+                    tour2_meals: 'Lanche + Bebidas inclusas',
+                    tour2_price: 'R$ 380 /pessoa',
+                    tour3_title: 'Full Day Expedition',
+                    tour3_desc: 'Uma jornada completa pelo Pantanal. O dia inteiro dedicado à observação de onças-pintadas e vida selvagem.',
+                    tour3_time: '05:00 - 18:00',
+                    tour3_duration: '13 horas de expedição',
+                    tour3_meals: 'Todas as refeições inclusas',
+                    tour3_photo: 'Dicas de fotografia',
+                    tour3_price: 'R$ 750 /pessoa',
+                    tour4_title: 'Jaguar Safari Premium',
+                    tour4_desc: 'Pacote completo de 3 dias com hospedagem premium, todas as refeições e múltiplas saídas de observação.',
+                    tour4_time: '3 dias / 2 noites',
+                    tour4_hotel: 'Hospedagem premium inclusa',
+                    tour4_meals: 'Pensão completa',
+                    tour4_transport: 'Transfer ida e volta',
+                    tour4_price: 'R$ 3.500 /pessoa',
+                    tour_from: 'A partir de',
+                    tour_popular: 'MAIS POPULAR',
+
+                    // Gallery
+                    gallery_label: 'Galeria',
+                    gallery_title: 'Momentos Inesquecíveis',
+                    gallery_subtitle: 'Cada imagem conta uma história. Veja o que nossos tours proporcionam aos visitantes do Pantanal.',
+
+                    // Testimonials
+                    testimonials_label: 'Depoimentos',
+                    testimonials_title: 'O Que Dizem Nossos Visitantes',
+                    testimonials_subtitle: 'Experiências reais de turistas que viveram a aventura Jaguar Expedition.',
+                    test1_text: 'Uma experiência que mudou minha vida! Vimos 5 onças-pintadas em um único dia. O guia era extremamente conhecedor e apaixonado pela natureza. Recomendo fortemente!',
+                    test1_origin: 'New York, EUA',
+                    test2_text: 'Incrível! O Pantanal é mágico e a Jaguar Expedition fez tudo perfeito. A hospedagem, as refeições, os passeios de barco... tudo de primeira qualidade. Voltaremos com certeza!',
+                    test2_origin: 'São Paulo, Brasil',
+                    test3_text: 'Como fotógrafo de vida selvagem, esta foi a melhor expedição que já fiz. Os guias sabem exatamente onde encontrar as onças. O cruzeiro de barco foi absolutamente fantástico!',
+                    test3_origin: 'Toronto, Canadá',
+                    test4_text: 'O tour Full Day foi a melhor decisão da nossa viagem. Além das onças, vimos ariranhas, jacarés, e centenas de pássaros. Um lugar de beleza indescritível!',
+                    test4_origin: 'Lisboa, Portugal',
+                    test5_text: 'Profissionalismo, segurança e paixão pela natureza. A equipe da Jaguar Expedition é sensacional. Vimos uma onça nadando a poucos metros do barco. Surreal!',
+                    test5_origin: 'Munique, Alemanha',
+                    test6_text: 'O Jaguar Safari Premium de 3 dias superou todas as expectativas. A pousada é maravilhosa, a comida deliciosa e cada saída de barco era uma nova aventura!',
+                    test6_origin: 'Cuiabá, Brasil',
+
+                    // Map
+                    map_label: 'Localização',
+                    map_title: 'Onde Estamos',
+                    map_subtitle: 'Localizados no coração do Pantanal Norte, na Estrada Parque Transpantaneira, no Mato Grosso.',
+                    map_address_title: 'Endereço',
+                    map_address: 'Rodovia Transpantaneira km 145, Porto Jofre, Mato Grosso, Brazil',
+                    map_phone_title: 'Telefone',
+                    map_hours_title: 'Horário de Funcionamento',
+                    map_hours: 'Segunda a Domingo — 07:00 às 18:00',
+
+                    // Footer
+                    footer_desc: 'Experiências exclusivas de observação de onças-pintadas e vida selvagem no Pantanal brasileiro. Ecoturismo premium com os melhores guias da região.',
+                    footer_links_title: 'Links Rápidos',
+                    footer_tours_title: 'Nossos Tours',
+                    footer_contact_title: 'Contato',
+                    footer_hours: 'Segunda a Domingo<br>07:00 às 18:00',
+                    footer_rights: 'Todos os direitos reservados.',
+                    footer_dev: 'Desenvolvido por @rs.dados (Cientista de Dados)'
+                },
+                en: {
+                    // Navigation
+                    nav_home: 'Home',
+                    nav_tours: 'Tours',
+                    nav_animals: 'Wildlife',
+                    nav_about: 'About',
+                    nav_gallery: 'Gallery',
+                    nav_contact: 'Contact',
+                    nav_cta_text: 'Chat on WhatsApp',
+
+                    // Hero
+                    hero_badge: 'Premium Ecotourism in Pantanal',
+                    hero_title: 'Explore the True <span class="highlight">Wild</span> Heart of the Pantanal',
+                    hero_subtitle: 'Unique jaguar and wildlife observation experiences with specialized guides in the largest wetland ecosystem on the planet.',
+                    hero_btn_tour: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Book a Tour',
+                    hero_btn_whatsapp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Chat on WhatsApp',
+                    hero_scroll: 'Scroll',
+
+                    // Stats
+                    stat_experience: 'Years of Experience',
+                    stat_tourists: 'Tourists Served',
+                    stat_sighting: '% Sighting Rate',
+                    stat_species: 'Cataloged Species',
+
+                    // Animals
+                    animals_label: 'Wildlife',
+                    animals_title: 'Meet the Pantanal Animals',
+                    animals_subtitle: 'An unparalleled biodiversity awaits you. Observe up close the most incredible animals in the largest wetland ecosystem in the world.',
+                    animal_jaguar: 'Jaguar',
+                    animal_jaguar_desc: 'The largest feline in the Americas and the icon of the Pantanal. Majestic and powerful, the jaguar is the star of our tours.',
+                    animal_otter: 'Giant Otter',
+                    animal_otter_desc: 'The world\'s largest otter, known as the "river wolf." Social and playful, they live in families in the rivers of the Pantanal.',
+                    animal_caiman: 'Caiman',
+                    animal_caiman_desc: 'The Pantanal caiman is abundant in rivers and bays. An impressive predator that maintains ecological balance.',
+                    animal_hawk: 'Hawk',
+                    animal_hawk_desc: 'Majestic birds of prey dominate the Pantanal skies. Over 650 bird species have been cataloged in the region.',
+                    animal_iguana: 'Green Iguana',
+                    animal_iguana_desc: 'Colorful and majestic reptile, the green iguana is easily spotted in trees along the Pantanal riverbanks.',
+                    animal_jabiru: 'Jabiru Stork',
+                    animal_jabiru_desc: 'The symbol bird of the Pantanal, the Jabiru is the largest stork in the Americas, with a wingspan of up to 2.80 meters.',
+                    animal_owl: 'Ferruginous Pygmy-Owl',
+                    animal_owl_desc: 'Small and fierce, this is one of Brazil\'s smallest owls. An agile hunter that surprises with its size and courage.',
+                    animal_jaguar_tree: 'Jaguar on Tree',
+                    animal_jaguar_tree_desc: 'The jaguar is an excellent climber. Spotting one resting in the treetops is an unforgettable moment.',
+
+                    // About
+                    about_label: 'About Us',
+                    about_title: 'The Ultimate Pantanal Experience',
+                    about_text: 'Jaguar Expedition offers the most complete wildlife observation experience in the Pantanal. With specialized guides and over 15 years of experience, we guarantee a safe, educational, and absolutely unforgettable tour. We navigate the Cuiabá and São Lourenço rivers, where the concentration of jaguars is the highest in the world.',
+                    about_badge: 'Sighting Rate',
+                    about_f1_title: 'Expert Guides',
+                    about_f1_desc: 'Biologists and experienced native guides',
+                    about_f2_title: 'Boat Tour',
+                    about_f2_desc: 'Comfortable and safe vessels',
+                    about_f3_title: 'Wildlife Photography',
+                    about_f3_desc: 'Perfect moments for your photos',
+                    about_f4_title: 'Regional Cuisine',
+                    about_f4_desc: 'Authentic Pantanal flavors',
+
+                    // Tours
+                    tours_label: 'Our Tours',
+                    tours_title: 'Choose Your Adventure',
+                    tours_subtitle: 'From sunrise expeditions to full-day safaris. Each tour is a unique experience designed to bring you closer to nature.',
+                    tour1_title: 'Sunrise Tour',
+                    tour1_desc: 'Start the day navigating the Pantanal rivers at sunrise. The golden light reveals the most active fauna of the day.',
+                    tour1_time: '05:00 AM - 10:00 AM',
+                    tour1_duration: '5-hour expedition',
+                    tour1_meals: 'Breakfast included',
+                    tour1_price: 'USD 90 /person',
+                    tour2_title: 'Sunset Tour',
+                    tour2_desc: 'Navigate at dusk and witness the Pantanal sunset spectacle. The perfect moment for photography.',
+                    tour2_time: '02:00 PM - 06:00 PM',
+                    tour2_duration: '4-hour expedition',
+                    tour2_meals: 'Snacks + Drinks included',
+                    tour2_price: 'USD 76 /person',
+                    tour3_title: 'Full Day Expedition',
+                    tour3_desc: 'A complete journey through the Pantanal. The entire day dedicated to jaguar and wildlife observation.',
+                    tour3_time: '05:00 AM - 06:00 PM',
+                    tour3_duration: '13-hour expedition',
+                    tour3_meals: 'All meals included',
+                    tour3_photo: 'Photography tips',
+                    tour3_price: 'USD 150 /person',
+                    tour4_title: 'Jaguar Safari Premium',
+                    tour4_desc: '3-day complete package with premium accommodation, all meals, and multiple observation outings.',
+                    tour4_time: '3 days / 2 nights',
+                    tour4_hotel: 'Premium accommodation included',
+                    tour4_meals: 'Full board',
+                    tour4_transport: 'Round-trip transfer',
+                    tour4_price: 'USD 700 /person',
+                    tour_from: 'Starting at',
+                    tour_popular: 'MOST POPULAR',
+
+                    // Gallery
+                    gallery_label: 'Gallery',
+                    gallery_title: 'Unforgettable Moments',
+                    gallery_subtitle: 'Every image tells a story. See what our tours offer visitors to the Pantanal.',
+
+                    // Testimonials
+                    testimonials_label: 'Testimonials',
+                    testimonials_title: 'What Our Visitors Say',
+                    testimonials_subtitle: 'Real experiences from tourists who lived the Jaguar Expedition adventure.',
+                    test1_text: 'A life-changing experience! We saw 5 jaguars in a single day. The guide was extremely knowledgeable and passionate about nature. Highly recommend!',
+                    test1_origin: 'New York, USA',
+                    test2_text: 'Amazing! The Pantanal is magical and Jaguar Expedition did everything perfectly. The accommodation, meals, boat rides... all top quality. We will definitely return!',
+                    test2_origin: 'São Paulo, Brazil',
+                    test3_text: 'As a wildlife photographer, this was the best expedition I\'ve ever been on. The guides know exactly where to find the jaguars. The boat cruise was absolutely fantastic!',
+                    test3_origin: 'Toronto, Canada',
+                    test4_text: 'The Full Day tour was the best decision of our trip. Besides the jaguars, we saw giant otters, caimans, and hundreds of birds. A place of indescribable beauty!',
+                    test4_origin: 'Lisbon, Portugal',
+                    test5_text: 'Professionalism, safety, and passion for nature. The Jaguar Expedition team is amazing. We saw a jaguar swimming just a few meters from the boat. Surreal!',
+                    test5_origin: 'Munich, Germany',
+                    test6_text: 'The 3-day Jaguar Safari Premium exceeded all expectations. The lodge is wonderful, the food delicious, and each boat outing was a new adventure!',
+                    test6_origin: 'Cuiabá, Brazil',
+
+                    // Map
+                    map_label: 'Location',
+                    map_title: 'Where We Are',
+                    map_subtitle: 'Located in the heart of the Northern Pantanal, on the Transpantaneira Highway, in Mato Grosso.',
+                    map_address_title: 'Address',
+                    map_address: 'Transpantaneira Highway km 145, Porto Jofre, Mato Grosso, Brazil',
+                    map_phone_title: 'Phone',
+                    map_hours_title: 'Business Hours',
+                    map_hours: 'Monday to Sunday — 07:00 AM to 06:00 PM',
+
+                    // Footer
+                    footer_desc: 'Exclusive jaguar and wildlife observation experiences in the Brazilian Pantanal. Premium ecotourism with the best guides in the region.',
+                    footer_links_title: 'Quick Links',
+                    footer_tours_title: 'Our Tours',
+                    footer_contact_title: 'Contact',
+                    footer_hours: 'Monday to Sunday<br>07:00 AM to 06:00 PM',
+                    footer_rights: 'All rights reserved.',
+                    footer_dev: 'Built with @rs.dados (Cientista de Dados)'
+                }
+            };
+
+            let currentLang = 'pt';
+
+            function detectLanguage() {
+                const browserLang = navigator.language || navigator.userLanguage;
+                if (browserLang && browserLang.startsWith('en')) {
+                    return 'en';
+                }
+                return 'pt';
+            }
+
+            function applyTranslations(lang) {
+                currentLang = lang;
+                const t = translations[lang];
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (t[key]) {
+                        el.innerHTML = t[key];
+                    }
+                });
+
+                // Update lang attribute
+                document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en-US';
+
+                // Update title
+                document.title = lang === 'pt'
+                    ? 'Jaguar Expedition - Pantanal Tour | Observação de Onças-Pintadas'
+                    : 'Jaguar Expedition - Pantanal Tour | Jaguar Watching';
+
+                // Update active button
+                document.getElementById('langPT').classList.toggle('active', lang === 'pt');
+                document.getElementById('langEN').classList.toggle('active', lang === 'en');
+            }
+
+            window.setLanguage = function (lang) {
+                applyTranslations(lang);
+                localStorage.setItem('jaguar_lang', lang);
+            };
+
+            /* ============================================
+               PAGE LOADER
+               ============================================ */
+            window.addEventListener('load', function () {
+                setTimeout(function () {
+                    document.getElementById('pageLoader').classList.add('hidden');
+                }, 1600);
+            });
+
+            /* ============================================
+               HEADER SCROLL EFFECT
+               ============================================ */
+            const header = document.getElementById('header');
+            let lastScroll = 0;
+
+            window.addEventListener('scroll', function () {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                lastScroll = currentScroll;
+            });
+
+            /* ============================================
+               MOBILE MENU
+               ============================================ */
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            menuToggle.addEventListener('click', function () {
+                this.classList.toggle('active');
+                navLinks.classList.toggle('mobile-open');
+                document.body.style.overflow = navLinks.classList.contains('mobile-open') ? 'hidden' : '';
+            });
+
+            // Close mobile menu on link click
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function () {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('mobile-open');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            /* ============================================
+               ANIMAL CAROUSEL
+               ============================================ */
+            const carouselTrack = document.getElementById('animalCarousel');
+            const prevBtn = document.getElementById('prevAnimal');
+            const nextBtn = document.getElementById('nextAnimal');
+            const dotsContainer = document.getElementById('animalDots');
+            let carouselIndex = 0;
+            let autoplayInterval;
+
+            function getCardWidth() {
+                const card = carouselTrack.querySelector('.animal-card');
+                if (!card) return 344;
+                return card.offsetWidth + 24; // card width + gap
+            }
+
+            function getVisibleCards() {
+                const containerWidth = carouselTrack.parentElement.offsetWidth;
+                return Math.floor(containerWidth / getCardWidth());
+            }
+
+            function getTotalSlides() {
+                const totalCards = carouselTrack.children.length;
+                const visible = getVisibleCards();
+                return Math.max(1, totalCards - visible + 1);
+            }
+
+            function updateCarousel() {
+                const totalSlides = getTotalSlides();
+                if (carouselIndex >= totalSlides) carouselIndex = 0;
+                if (carouselIndex < 0) carouselIndex = totalSlides - 1;
+
+                const offset = carouselIndex * getCardWidth();
+                carouselTrack.style.transform = `translateX(-${offset}px)`;
+
+                // Update dots
+                updateDots();
+            }
+
+            function createDots() {
+                dotsContainer.innerHTML = '';
+                const totalSlides = getTotalSlides();
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                    dot.setAttribute('aria-label', `Slide ${i + 1}`);
+                    dot.addEventListener('click', () => {
+                        carouselIndex = i;
+                        updateCarousel();
+                        resetAutoplay();
+                    });
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function updateDots() {
+                const dots = dotsContainer.querySelectorAll('.carousel-dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === carouselIndex);
+                });
+            }
+
+            function startAutoplay() {
+                autoplayInterval = setInterval(() => {
+                    carouselIndex++;
+                    updateCarousel();
+                }, 4000);
+            }
+
+            function resetAutoplay() {
+                clearInterval(autoplayInterval);
+                startAutoplay();
+            }
+
+            prevBtn.addEventListener('click', () => {
+                carouselIndex--;
+                updateCarousel();
+                resetAutoplay();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                carouselIndex++;
+                updateCarousel();
+                resetAutoplay();
+            });
+
+            // Touch/swipe support
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            carouselTrack.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            carouselTrack.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        carouselIndex++;
+                    } else {
+                        carouselIndex--;
+                    }
+                    updateCarousel();
+                    resetAutoplay();
+                }
+            }, { passive: true });
+
+            // Init carousel
+            createDots();
+            startAutoplay();
+
+            // Recalculate on resize
+            window.addEventListener('resize', () => {
+                createDots();
+                updateCarousel();
+            });
+
+            /* ============================================
+               GALLERY LIGHTBOX
+               ============================================ */
+            const galleryImages = [
+                'assets/tomasthibaud-1778621549123-0.jpeg',
+                'assets/tomasthibaud-1778187778771-6.jpeg',
+                'assets/pantanalcruise-1778621680999-2.jpeg',
+                'assets/alexandre_rago-1778621372126-2.jpeg',
+                'assets/manuelgrafphotography-1778621567222-0.jpeg',
+                'assets/tomasthibaud-1778187778843-8.jpeg',
+                'assets/tomasthibaud-1778187986738-0.jpeg',
+                'assets/santarosapantanalhotel-1778620881042-0.jpeg',
+                'assets/pousadabercopantaneiro-1778621696679-0.jpeg',
+                'assets/genival_ag-1778621645736-2.jpeg',
+                'assets/tomasthibaud-1778621047043-2.jpeg'
+            ];
+
+            let lightboxIndex = 0;
+
+            window.openLightbox = function (index) {
+                lightboxIndex = index;
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightboxImg');
+                lightboxImg.src = galleryImages[index];
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeLightbox = function (e) {
+                if (e && e.target !== e.currentTarget && !e.target.classList.contains('lightbox-close')) return;
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            };
+
+            window.prevLightbox = function (e) {
+                e.stopPropagation();
+                lightboxIndex = (lightboxIndex - 1 + galleryImages.length) % galleryImages.length;
+                document.getElementById('lightboxImg').src = galleryImages[lightboxIndex];
+            };
+
+            window.nextLightbox = function (e) {
+                e.stopPropagation();
+                lightboxIndex = (lightboxIndex + 1) % galleryImages.length;
+                document.getElementById('lightboxImg').src = galleryImages[lightboxIndex];
+            };
+
+            // Close lightbox with Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    document.getElementById('lightbox').classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+                if (e.key === 'ArrowLeft') {
+                    if (document.getElementById('lightbox').classList.contains('active')) {
+                        lightboxIndex = (lightboxIndex - 1 + galleryImages.length) % galleryImages.length;
+                        document.getElementById('lightboxImg').src = galleryImages[lightboxIndex];
+                    }
+                }
+                if (e.key === 'ArrowRight') {
+                    if (document.getElementById('lightbox').classList.contains('active')) {
+                        lightboxIndex = (lightboxIndex + 1) % galleryImages.length;
+                        document.getElementById('lightboxImg').src = galleryImages[lightboxIndex];
+                    }
+                }
+            });
+
+            /* ============================================
+               SCROLL REVEAL ANIMATIONS
+               ============================================ */
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            /* ============================================
+               COUNTER ANIMATION
+               ============================================ */
+            const statNumbers = document.querySelectorAll('.stat-number[data-count]');
+            let countersAnimated = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !countersAnimated) {
+                        countersAnimated = true;
+                        animateCounters();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            statNumbers.forEach(el => counterObserver.observe(el));
+
+            function animateCounters() {
+                statNumbers.forEach(el => {
+                    const target = parseInt(el.getAttribute('data-count'));
+                    const duration = 2000;
+                    const start = performance.now();
+
+                    function update(currentTime) {
+                        const elapsed = currentTime - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Ease out
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(eased * target);
+
+                        el.textContent = current.toLocaleString() + (target >= 100 && target <= 999 ? '' : target >= 1000 ? '+' : '+');
+
+                        if (progress < 1) {
+                            requestAnimationFrame(update);
+                        } else {
+                            el.textContent = target.toLocaleString() + (target === 98 ? '%' : '+');
+                        }
+                    }
+
+                    requestAnimationFrame(update);
+                });
+            }
+
+            /* ============================================
+               BACK TO TOP
+               ============================================ */
+            const backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', function () {
+                if (window.pageYOffset > 600) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            /* ============================================
+               SMOOTH SCROLL FOR ANCHOR LINKS
+               ============================================ */
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const headerHeight = document.getElementById('header').offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            /* ============================================
+               PARALLAX EFFECT ON HERO
+               ============================================ */
+            window.addEventListener('scroll', function () {
+                const hero = document.querySelector('.hero-bg');
+                if (hero) {
+                    const scrolled = window.pageYOffset;
+                    if (scrolled < window.innerHeight) {
+                        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                    }
+                }
+            });
+
+            /* ============================================
+               INIT LANGUAGE
+               ============================================ */
+            const savedLang = localStorage.getItem('jaguar_lang');
+            if (savedLang) {
+                applyTranslations(savedLang);
+            } else {
+                applyTranslations(detectLanguage());
+            }
+
+        })();
+    </script>
+
+</body>
+
+</html>
